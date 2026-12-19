@@ -1,0 +1,132 @@
+[
+    {
+        "id": 13,
+        "mode": "mpi",
+        "workers": 2,
+        "time": 0.66082948,
+        "result": "Not Found",
+        "password": null,
+        "tested": 14,
+        "timestamp": "2026-12-06 20:10:49"
+    },
+    {
+        "id": 12,
+        "mode": "pthreads",
+        "workers": 2,
+        "time": 0.00741091,
+        "result": "Not Found",
+        "password": null,
+        "tested": 14,
+        "timestamp": "2026-12-06 20:10:44"
+    },
+    {
+        "id": 11,
+        "mode": "sequential",
+        "workers": 1,
+        "time": 0.00733586,
+        "result": "Not Found",
+        "password": null,
+        "tested": null,
+        "timestamp": "2026-12-06 20:10:41"
+    },
+    {
+        "id": 10,
+        "mode": "mpi",
+        "workers": 2,
+        "time": 3.62008263,
+        "result": "Not Found",
+        "password": null,
+        "tested": 1727612,
+        "timestamp": "2026-12-06 20:10:20"
+    },
+    {
+        "id": 9,
+        "mode": "pthreads",
+        "workers": 2,
+        "time": 1.91847559,
+        "result": "Not Found",
+        "password": null,
+        "tested": 1727612,
+        "timestamp": "2026-12-06 20:10:13"
+    },
+    {
+        "id": 8,
+        "mode": "sequential",
+        "workers": 1,
+        "time": 2.41983509,
+        "result": "Not Found",
+        "password": null,
+        "tested": null,
+        "timestamp": "2026-12-06 20:10:05"
+    },
+    {
+        "id": 7,
+        "mode": "pthreads",
+        "workers": 6,
+        "time": 0.34777249,
+        "result": "Found",
+        "password": "cat",
+        "tested": 1727612,
+        "timestamp": "2026-12-06 20:04:55"
+    },
+    {
+        "id": 6,
+        "mode": "mpi",
+        "workers": 6,
+        "time": 14.83660585,
+        "result": "Found",
+        "password": "cat",
+        "tested": 1727612,
+        "timestamp": "2026-12-06 20:04:51"
+    },
+    {
+        "id": 5,
+        "mode": "mpi",
+        "workers": 4,
+        "time": 5.17631526,
+        "result": "Found",
+        "password": "cat",
+        "tested": 1727612,
+        "timestamp": "2026-12-06 20:04:23"
+    },
+    {
+        "id": 4,
+        "mode": "pthreads",
+        "workers": 4,
+        "time": 0.22073249,
+        "result": "Found",
+        "password": "cat",
+        "tested": 1727612,
+        "timestamp": "2026-12-06 20:04:11"
+    },
+    {
+        "id": 3,
+        "mode": "mpi",
+        "workers": 2,
+        "time": 3.56751288,
+        "result": "Found",
+        "password": "cat",
+        "tested": 1727612,
+        "timestamp": "2026-12-06 20:04:05"
+    },
+    {
+        "id": 2,
+        "mode": "pthreads",
+        "workers": 2,
+        "time": 0.28960489,
+        "result": "Found",
+        "password": "cat",
+        "tested": 1727612,
+        "timestamp": "2026-12-06 20:03:51"
+    },
+    {
+        "id": 1,
+        "mode": "sequential",
+        "workers": 1,
+        "time": 0.02118799,
+        "result": "Found",
+        "password": "cat",
+        "tested": null,
+        "timestamp": "2026-12-06 20:03:42"
+    }
+]

@@ -1,0 +1,16 @@
+cat > .gitignore <<'EOF'
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.o
+*.out
+*.exe
+*.log
+.env
+.DS_Store
+uploaded_dictionary.txt
+/sequential
+/pthreads
+/mpi_cracker
+EOF

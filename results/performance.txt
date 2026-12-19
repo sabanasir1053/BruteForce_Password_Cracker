@@ -1,0 +1,3 @@
+Sequential=0.01
+Pthreads=0.24
+MPI=3.28

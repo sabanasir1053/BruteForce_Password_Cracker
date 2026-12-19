@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brute Force Password Cracker Simulation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-shield"><i class="fa-solid fa-lock"></i></div>
+            <h2>BFPC</h2>
+            <p>PDC Lab Project</p>
+        </div>
+
+        <nav class="nav-menu">
+            <a class="nav-item active" href="#dashboard"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+            <a class="nav-item" href="#execution"><i class="fa-regular fa-clock"></i><span>Execution</span></a>
+            <a class="nav-item" href="#performance"><i class="fa-solid fa-chart-simple"></i><span>Performance</span></a>
+            <a class="nav-item" href="#history"><i class="fa-solid fa-clock-rotate-left"></i><span>History</span></a>
+            <a class="nav-item" href="#about"><i class="fa-regular fa-circle-question"></i><span>About</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-microchip"></i>
+            <p>Parallel and Distributed<br>Computing </p>
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+        <header class="topbar">
+            <div>
+                <h1>Brute Force Password Cracker Simulation</h1>
+                <p>Sequential <b>•</b> Pthreads <b>•</b> MPI <span> | </span> Performance Analysis</p>
+            </div>
+            <div class="user-area">
+                <div class="user-pill"><i class="fa-solid fa-user"></i><span>Saba Nasir&nbsp; | &nbsp;INFT242101016</span></div>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-wrench"></i></div>
+                <div><span>Sequential Time</span><strong id="sequentialTime">--</strong><small>Latest execution</small></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-gear"></i></div>
+                <div><span>Pthreads Time</span><strong id="pthreadsTime">--</strong><small id="pthreadsWorkers">Parallel threads</small></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-diagram-project"></i></div>
+                <div><span>MPI Time</span><strong id="mpiTime">--</strong><small id="mpiWorkers">Distributed processes</small></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-database"></i></div>
+                <div><span>Dictionary Size</span><strong id="dictionarySize">--</strong><small>Words in selected file</small></div>
+            </article>
+        </section>
+
+        <section class="top-grid">
+            <article class="panel execution-panel" id="execution">
+                <div class="panel-heading"><i class="fa-solid fa-play"></i><h2>Start Simulation</h2></div>
+                <div class="panel-body">
+                    <label for="hashInput">SHA-256 Hash:</label>
+                    <input id="hashInput" class="text-input" type="text" spellcheck="false"
+                           placeholder="Enter 64-character SHA-256 hash"
+                           value="77af778b51abd4a3c51c5ddd97204a9c3ae614ebccb75a606c3b6865aed6744e">
+
+                    <label for="dictionaryInput" class="dictionary-label">Dictionary File:</label>
+                    <div class="file-row">
+                        <input id="dictionaryInput" type="file" accept=".txt">
+                        <button id="uploadButton" class="upload-button" type="button">Upload</button>
+                    </div>
+                    <div class="file-note" id="fileNote">Default: data/dictionary.txt</div>
+
+                    <div class="mode-buttons">
+                        <button class="mode-button selected" data-mode="sequential"><i class="fa-solid fa-play"></i> Sequential</button>
+                        <button class="mode-button" data-mode="pthreads"><i class="fa-solid fa-gear"></i> Pthreads</button>
+                        <button class="mode-button" data-mode="mpi"><i class="fa-solid fa-diagram-project"></i> MPI</button>
+                    </div>
+
+                    <div class="worker-row" id="workerRow">
+                        <label for="workersInput">Threads / Processes:</label>
+                        <select id="workersInput">
+                            <option value="2">2 Workers</option>
+                            <option value="4" selected>4 Workers</option>
+                            <option value="6">6 Workers</option>
+                        </select>
+                    </div>
+
+                    <button class="start-button" id="startButton"><i class="fa-solid fa-rocket"></i> Start Simulation</button>
+                    <div class="run-message" id="runMessage" role="status"></div>
+                </div>
+            </article>
+
+            <article class="panel chart-panel" id="performance">
+                <div class="panel-heading"><i class="fa-solid fa-chart-column"></i><h2>Performance Comparison</h2></div>
+                <div class="chart-wrap"><canvas id="performanceChart"></canvas></div>
+      
+            </article>
+        </section>
+
+        <section class="bottom-grid">
+            <article class="panel status-panel">
+                <div class="panel-heading"><i class="fa-solid fa-wave-square"></i><h2>Execution Status</h2></div>
+                <div class="panel-body">
+                    <div class="status-banner" id="statusBanner">
+                        <div class="status-check"><i class="fa-solid fa-check"></i></div>
+                        <div><h3>Ready to Run</h3><p>Choose a mode and start the simulation.</p></div>
+                    </div>
+                    <div class="metric-row"><span><i class="fa-regular fa-clock"></i> Time Taken:</span><strong id="resultTime">--</strong></div>
+                    <div class="metric-row"><span><i class="fa-solid fa-gauge-high"></i> Speedup:</span><strong id="resultSpeedup">--</strong></div>
+                    <div class="metric-row"><span><i class="fa-solid fa-circle-check"></i> Efficiency:</span><strong id="resultEfficiency">--</strong></div>
+                </div>
+            </article>
+
+            <article class="panel history-panel" id="history">
+                <div class="panel-heading"><i class="fa-solid fa-clock-rotate-left"></i><h2>Execution History</h2></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>#</th><th>Mode</th><th>Workers/Processes:</th><th>Time (s)</th><th>Result</th></tr></thead>
+                        <tbody id="historyBody">
+                            <tr class="empty-row"><td colspan="5">No executions yet. Run a simulation to see results.</td></tr>
+                        </tbody>
+                    </table>
+               </div>
+
+            </article>
+
+            <article class="panel key-panel">
+                <div class="panel-heading"><i class="fa-solid fa-star"></i><h2>Key Metrics</h2></div>
+                <div class="panel-body">
+                    <div class="key-row"><i class="fa-solid fa-stopwatch"></i><span>Speedup (Pthreads)</span><strong id="pthreadsSpeedup">--</strong></div>
+                    <div class="key-row"><i class="fa-solid fa-rocket"></i><span>Speedup (MPI)</span><strong id="mpiSpeedup">--</strong></div>
+<div class="key-row">
+    <i class="fa-solid fa-circle-check"></i>
+    <span>Pthreads Performance Change</span>
+    <strong id="pthreadsGain">--</strong>
+</div>
+<div class="key-row">
+    <i class="fa-solid fa-circle-check"></i>
+    <span>MPI Performance Change</span>
+    <strong id="mpiGain">--</strong>
+</div>
+
+<div class="key-row">
+    <i class="fa-solid fa-chart-simple"></i>
+    <span>Efficiency (MPI)</span>
+    <strong id="mpiEfficiency">--</strong>
+</div>
+<footer class="footer" id="about">
+    <span>© 2026 Brute Force Password Cracker Simulation</span>
+    <span>| Developer: <strong>Saba Nasir | </strong></span>
+    <span>Instructor: <strong>Mr. Muhammad Hamza</strong></span>
+</footer><script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

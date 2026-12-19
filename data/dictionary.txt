@@ -1,0 +1,14 @@
+hello
+password
+admin123
+welcome
+cat
+dog
+apple
+computer
+student123
+python123
+parallel
+security
+kali123
+test123
